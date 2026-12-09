@@ -8,15 +8,15 @@
 <a href="https://github.com/orion-server/cms"><img src="https://img.shields.io/github/stars/orion-server" alt="Stars"></a>
 </p>
 
-## ⚠️ An important notice about Orion:
+## ⚠️ An important notice about OrionCMS
 
-**Orion's development will pause**. After a year of development, I met all my expectations regarding the system and as much as I would like to bring more updates, it is currently not possible because things have changed, my priorities are different and now  > **I am stopping working with Habbo** <.
+The original OrionCMS development was paused by its author and the upstream repository was archived. **This fork is actively maintained by J3lk5d0x3l** and is where OrionCMS now lives and evolves.
 
-If you use Orion or are reading this intending to use Orion, **listen up: It's still a safe system to use, and you can use it without any problems**. The only difference is that there will no longer be new systems.
+If you use OrionCMS or are reading this intending to use it, **listen up: it is still a safe system to use, and you can use it without any problems**. This fork keeps the original features and look, with PHP 8.4 compatibility fixes, localized images (no more third-party hotlinks), session/CSRF fixes and Spanish translation fixes applied on `main`.
 
-Help channels and general will remain open.
+The web CMS is fully functional locally today (register/login, home, articles, community, shop, profiles and the Filament housekeeping panel). The emulator + Nitro client entry and a Laravel 12/13 + Filament 4 upgrade are on the roadmap — brought to you by the same community spirit that made Orion great.
 
-**OBS: Important updates (such as vulnerabilities) will continue to be updated!**
+**OBS: Important updates (such as vulnerabilities) will continue to be published here.**
 **Fork notice:** This repository is maintained by J3lk5d0x3l as a living fork of the archived upstream. It keeps the original OrionCMS features and look, with PHP 8.4 compatibility fixes, localized images (no more Imgur hotlinks), session/CSRF fixes and an in-progress upgrade to Laravel 12/13 + Filament 4. The web CMS is fully functional locally; emulator/Nitro client support is on the roadmap.
 
 ## 🌀 Introduction
