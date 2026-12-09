@@ -89,6 +89,7 @@ The wiki site can be accessed [here](https://github.com/Orion-Server/cms/wiki).
 
 We have a list of contributors who have helped us in the development of OrionCMS. We are very grateful to everyone who has contributed to the project, and we hope to continue to count on your help.
 
+- **J3lk5d0x3l** - Fork maintainer (this repository)
 - **Ekrisium** - FR translations
 - **Duckietm** - Linux/NGINX tutorials
 - **Object** - DA translations and Docker file
