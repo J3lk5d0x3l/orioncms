@@ -1,75 +1,128 @@
+# OrionCMS
 
+OrionCMS is a Habbo Retro hotel CMS built with Laravel, Filament, AlpineJS and TailwindCSS.
+This repository is a maintained fork of the original Orion-Server/cms (archived upstream),
+kept alive with PHP 8.4 compatibility fixes, security hardening and local asset fixes.
 
-<p align="center"><a href="https://github.com/orion-server/cms" target="_blank"><img src="https://i.imgur.com/ZqE16Ph.png" width="263" alt="OrionCMS Logo"></a></p>
+> The hotel web (home, articles, community, shop, profiles, housekeeping) is fully
+> functional. The emulator/client side (Arcturus Morningstar + Nitro) is the next
+> milestone on the roadmap below.
 
-<p align="center">
-<a href="https://github.com/orion-server/cms"><img src="https://img.shields.io/github/license/orion-server/cms" alt="License"></a>
-<a href="https://github.com/orion-server/cms"><img src="https://img.shields.io/github/last-commit/orion-server/cms" alt="Last Commit"></a>
-<a href="https://github.com/orion-server/cms"><img src="https://img.shields.io/github/stars/orion-server" alt="Stars"></a>
-</p>
+## Features
 
-## ⚠️ An important notice about Orion:
+- News/articles with reactions and comments, photos, leaderboards, staff pages and teams
+- Player profiles with customizable home widgets, referrals and notifications
+- Web shop (credits, duckets, diamonds, points), purchases history
+- Filament housekeeping panel at /admin (missions, bans, hotel settings, logs)
+- Two-factor authentication, social login (Google/Facebook/Discord, needs OAuth keys)
+- Multi-language UI (en, es, pt_BR, tr, da, nl, fi, fr, de)
+- Nitro (HTML5) client entry at /hotel/nitro and legacy Flash entry at /hotel/flash
 
-**Orion's development will pause**. After a year of development, I met all my expectations regarding the system and as much as I would like to bring more updates, it is currently not possible because things have changed, my priorities are different and now  > **I am stopping working with Habbo** <.
+## Requirements
 
-If you use Orion or are reading this intending to use Orion, **listen up: It's still a safe system to use, and you can use it without any problems**. The only difference is that there will no longer be new systems.
+- PHP 8.4 (tested; composer.json allows ^8.1) with extensions: pdo_mysql, sockets,
+  gd, curl, fileinfo, mbstring, openssl, tokenizer, xml, ctype, json
+- MariaDB 10.4+ (tested with MariaDB 11.4) or MySQL 5.7+
+- Composer 2
+- Node.js 20+ (tested on 24) and Yarn classic 1.x
+- An Arcturus Morningstar 3.5.5 database (its BaseDB SQL must be imported
+  BEFORE running the CMS migrations, the CMS alters emulator tables)
 
-Help channels and general will remain open.
+## Local installation (verified on Windows / PHP 8.4)
 
-**OBS: Important updates (such as vulnerabilities) will continue to be updated!**
+Clone and install PHP dependencies:
 
-## 🌀 Introduction
+    git clone https://github.com/J3lk5d0x3l/orioncms.git
+    cd orioncms
+    composer install
 
-**OrionCMS** (Content Management System) is a system that promotes **usability** and **manageability** for your hotel. Orion's purpose is to make your experience and that of your players the best experience possible.
+Copy and edit the environment file:
 
-**Built with the most modern technologies for websites**, OrionCMS will provide a lot of security and modernity for your hotel, in addition to containing exclusive systems that will make a difference in your day-to-day.
+    cp .env.example .env
 
-Touching on the subject of differences, the Orion dashboard will surely surprise you. Fully responsive, elegant, secure, and real-time. Most of the updates made to the panel will be reflected in the game, **and that's really surreal**.
+Important local values (adjust to your machine):
 
-# 🌟 What technologies are used in OrionCMS?
+    DB_PORT=3308
+    DB_DATABASE=orioncms
+    DB_USERNAME=orion
+    DB_PASSWORD=your-password
+    APP_URL=http://127.0.0.1:8020
+    FORCE_HTTPS=false
+    FLASH_ENABLED=false
 
-The main technologies that make up the structure of Orion and its systems are:
+Session domain gotcha (this bites everyone):
+    SESSION_DOMAIN must match the host you browse with.
+    If APP_URL uses 127.0.0.1, set SESSION_DOMAIN=127.0.0.1.
+    With a mismatch the session cookie is never sent back and every
+    form fails with a 419 "Page Expired" (CSRF token mismatch).
 
-- [Laravel ^10](https://laravel.com/)
-- [AlpineJS](https://alpinejs.dev/)
-- [TailwindCSS](https://tailwindcss.com/)
-- [Filament](https://filamentphp.com/)
+Import the emulator database first, then migrate and seed the CMS:
 
-However, there are several other technologies that make the magic happen:
+    mysql -u root -e "CREATE DATABASE orioncms CHARACTER SET utf8mb4;"
+    mysql orioncms < "BaseDB MS 3.5.5.sql"
+    php artisan key:generate
+    php artisan migrate --force
+    php artisan db:seed --force
 
-- [Turbolinks](https://hotwired.dev/)
-- [SASS](https://sass-lang.com/)
-- [Vite](https://vitejs.dev/)
-- [TippyJS](https://atomiks.github.io/tippyjs/)
+Build the frontend (required, pages need the Vite manifest):
 
-And others...
+    yarn install
+    yarn build
 
-# ✅ Supported Emulators
+Optimize Filament component discovery (required on Windows,
+otherwise every page takes 10-30 seconds to boot):
 
-Currently, the only emulator supported by OrionCMS is [Arcturus](https://git.krews.org/morningstar/Arcturus-Community).
+    php artisan filament:optimize
 
-## 📕 Wiki (Installation)
+Serve locally:
 
-If you want to install **OrionCMS** in your hotel, know that we have an installation page ready to help you. We have an example in **Linux** and **Windows**.
+    php artisan serve --host=127.0.0.1 --port=8020
 
-The wiki site can be accessed [here](https://github.com/Orion-Server/cms/wiki).
+Then open http://127.0.0.1:8020/ and register your first account.
+To use the housekeeping panel, promote a user (rank 7) in the
+database and visit /admin.
 
-## ⚡ Contributors
+### Known local workaround: OPcache JIT
 
-We have a list of contributors who have helped us in the development of OrionCMS. We are very grateful to everyone who has contributed to the project, and we hope to continue to count on your help.
+With OPcache JIT enabled, the logged-in home can exhaust memory
+during Blade rendering on PHP 8.4 + Windows (guest pages are fine).
+If you hit "Allowed memory size exhausted" only when logged in,
+serve with JIT disabled:
 
-- **Ekrisium** - FR translations
-- **Duckietm** - Linux/NGINX tutorials
-- **Object** - DA translations and Docker file
-- **Kaio** - Windows/IIS tutorials
-- **Lariesse** - TR translations
-- **Kamil** - DE translations
-- **Assholic** - Amazing GFX
+    php -d opcache.jit=off artisan serve --host=127.0.0.1 --port=8020
 
-## ✍ Leability Notice
+## Local assets note
 
-**OrionCMS** is just **a hobby for educational and open-source studies**, so **you agree to assume** all **responsibility for the use of OrionCMS** in your project. The **creator and its developers cannot be held responsible for the misuse of the system**. Rest assured that by using Orion you agree to assume responsibility and consequences for using this system.
+Hotlinked Imgur images (header icons, section icons, navigation icons
+and several DB-seeded images) were localized to
+public/assets/images/local/ for reliability. Those files are
+intentionally NOT committed to this repository (see .git/info/exclude
+convention used by maintainers). A fresh clone shows broken images
+until those files are downloaded into that folder.
+
+## Security notes
+
+- Laravel 10 is end-of-life upstream. This fork is being modernized
+  (Laravel 12/13 + Filament 4 line) — see git history on main.
+- Never run APP_DEBUG=true or the Debugbar in production.
+- Run composer audit regularly; social login buttons stay hidden
+  until real OAuth client credentials are configured in .env.
+
+## Roadmap
+
+- [x] Web CMS fully working locally (register/login/home/shop/community)
+- [x] PHP 8.4 compatibility fixes, localized hotlinked images
+- [ ] Arcturus Morningstar emulator boot + NitroWebsockets plugin
+- [ ] Nitro HTML5 client build and in-hotel entry
+- [ ] Local avatar imaging service (replace external imager default)
+- [ ] Laravel 12/13 + Filament 4 upgrade
+
+## Credits
+
+Based on OrionCMS by Orion-Server (archived), originally by Nicollas Silva.
+Laravel by Taylor Otwell, Filament by Dan Harrin, Habbo Hotel by Sulake.
+This fork is maintained by J3lk5d0x3l.
 
 ## License
 
-The OrionCMS is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT. See LICENSE.
