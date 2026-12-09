@@ -25,7 +25,7 @@
                     data-tippy-content="<small>{{ __('My Profile') }}</small>"
                     @auth href="{{ route('users.profile.show', Auth::user()->username) }}" @endauth
                 >
-                    <img src="{{ asset('https://i.imgur.com/wYP2GOf.png') }}" alt="Profile icon" />
+                    <img src="{{ asset('/assets/images/local/wYP2GOf.png') }}" alt="Profile icon" />
                 </a>
                 <a
                     class="h-full flex-1 flex justify-center items-center hover:bg-gray-50 dark:hover:bg-slate-800"
@@ -33,7 +33,7 @@
                     data-tippy-content="<small>{{ __('My Settings') }}</small>"
                     @auth href="{{ route('users.settings.index') }}" @endauth
                 >
-                    <img src="{{ asset('https://i.imgur.com/zjDy01f.gif') }}" alt="Settings icon" />
+                    <img src="{{ asset('/assets/images/local/zjDy01f.gif') }}" alt="Settings icon" />
                 </a>
                 <a
                     class="h-full flex-1 flex justify-center items-center hover:bg-gray-50 dark:hover:bg-slate-800"
@@ -41,7 +41,7 @@
                     data-tippy-content="<small>{{ __('My Achievements') }}</small>"
                     href=""
                 >
-                    <img src="{{ asset('https://i.imgur.com/Re6k2iv.png') }}" alt="Achievements icon" />
+                    <img src="{{ asset('/assets/images/local/Re6k2iv.png') }}" alt="Achievements icon" />
                 </a>
                 <a
                     class="h-full flex-1 flex justify-center items-center hover:bg-gray-50 dark:hover:bg-slate-800"
@@ -49,7 +49,7 @@
                     data-tippy-content="<small>{{ __('My Inbox') }}</small>"
                     href=""
                 >
-                    <img src="{{ asset('https://i.imgur.com/d4oZMFz.png') }}" alt="Inbox icon" />
+                    <img src="{{ asset('/assets/images/local/d4oZMFz.png') }}" alt="Inbox icon" />
                 </a>
                 <a
                     class="h-full flex-1 flex justify-center items-center hover:bg-gray-50 dark:hover:bg-slate-800"
@@ -57,7 +57,7 @@
                     data-tippy-content="<small>{{ __('Help & Tricks') }}</small>"
                     href="{{ route('support.questions.index') }}"
                 >
-                    <img src="{{ asset('https://i.imgur.com/jy18kQD.png') }}" alt="Help icon" />
+                    <img src="{{ asset('/assets/images/local/jy18kQD.png') }}" alt="Help icon" />
                 </a>
             </div>
             <div class="w-full flex justify-start items-center divide-x h-8 dark:divide-slate-800">

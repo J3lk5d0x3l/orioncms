@@ -52,7 +52,7 @@ enum ShopProductItemType: string
 
     private function getRoomImage(string $itemData): string
     {
-        return 'https://i.imgur.com/AjSxH6v.png';
+        return asset('assets/images/local/AjSxH6v.png');
     }
 
     private function getRankImage(string $itemData): string

@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', __('Safety'))
 
@@ -14,7 +14,7 @@
 
             <div class="mt-8 border-t-4 dark:border-slate-700 flex flex-col w-full">
                 <div class="py-8 flex border-b-4 border-dotted dark:border-slate-800">
-                    <img width="210" src="https://imgur.com/2e70Iz3.png" alt="personal_info" />
+                    <img width="210" src="/assets/images/local/2e70Iz3.png" alt="personal_info" />
                     <div class="flex flex-col gap-4 pl-4 h-full">
                         <span class="text-xl font-extrabold text-slate-700 dark:text-slate-100 uppercase">
                             <b class="text-green-500">1.</b> {{ __('Protect your personal info') }}
@@ -33,10 +33,10 @@
                             {{ __("Never share your any of your personal details. This includes Facebook, Instagram, etc. You never know who might get their hands on it!") }}
                         </span>
                     </div>
-                    <img width="210" src="https://imgur.com/epPGwWb.png" alt="privacy_safety" />
+                    <img width="210" src="/assets/images/local/epPGwWb.png" alt="privacy_safety" />
                 </div>
                 <div class="py-8 flex border-b-4 border-dotted dark:border-slate-800">
-                    <img width="190" src="https://imgur.com/mjRlc1T.png" alt="pressure_safety" />
+                    <img width="190" src="/assets/images/local/mjRlc1T.png" alt="pressure_safety" />
                     <div class="flex flex-col gap-4 pl-4 h-full">
                         <span class="text-xl font-extrabold text-slate-700 dark:text-slate-100 uppercase">
                             <b class="text-green-500">3.</b> {{ __("Don't Give In To Peer Pressure") }}
@@ -55,10 +55,10 @@
                             {{ __("Do not meet up with someone you only know from the internet! People aren't always who they claim to be. If a Habbo asks you to meet with them in real life say \"No, thanks!\" click 'Ignore' on them and tell your parents or another trusted adult.") }}
                         </span>
                     </div>
-                    <img width="200" src="https://imgur.com/m8lDyZz.png" alt="pixels_friends" />
+                    <img width="200" src="/assets/images/local/m8lDyZz.png" alt="pixels_friends" />
                 </div>
                 <div class="py-8 flex border-b-4 border-dotted dark:border-slate-800">
-                    <img width="199" src="https://imgur.com/EWpJi1O.png" alt="speak_up" />
+                    <img width="199" src="/assets/images/local/EWpJi1O.png" alt="speak_up" />
                     <div class="flex flex-col gap-4 pl-4 h-full">
                         <span class="text-xl font-extrabold text-slate-700 dark:text-slate-100 uppercase">
                             <b class="text-green-500">5.</b> {{ __("Don't Be Scared To Speak Up") }}
@@ -77,11 +77,11 @@
                             {{ __("You have no control over your personal photos, videos + webcam images after you share them on the internet. Once an image is posted, it can never be removed, will be viewable by anyone and could be used to bully or blackmail you. Before you share a pic or video, ask yourself; are you comfortable with people you don't know viewing it?") }}
                         </span>
                     </div>
-                    <img width="198" src="https://imgur.com/OovoYO9.png" alt="ban_cam" />
+                    <img width="198" src="/assets/images/local/OovoYO9.png" alt="ban_cam" />
                 </div>
             </div>
                 <div class="py-8 flex">
-                    <img width="201" src="https://imgur.com/Xm7jQcy.png" alt="stick_real_habbo" />
+                    <img width="201" src="/assets/images/local/Xm7jQcy.png" alt="stick_real_habbo" />
                     <div class="flex flex-col gap-4 pl-4 h-full">
                         <span class="text-xl font-extrabold text-slate-700 dark:text-slate-100 uppercase">
                             <b class="text-green-500">7.</b> {{ __("Stick To The Real Habbo!") }}

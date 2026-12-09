@@ -19,7 +19,7 @@
                                 @click="openInventory()"
                                 x-show="!itemsStore.saveButtonDelay"
                             >
-                                <img src="https://i.imgur.com/vK1YFIt.png" alt="{{ __('Inventory') }}">
+                                <img src="/assets/images/local/vK1YFIt.png" alt="{{ __('Inventory') }}">
                                 {{ __('Inventory') }}
                             </x-ui.buttons.default>
 
@@ -28,7 +28,7 @@
                                 @click="openShop()"
                                 x-show="!itemsStore.saveButtonDelay"
                             >
-                                <img src="https://i.imgur.com/MXWYY38.png" alt="{{ __('Shop') }}">
+                                <img src="/assets/images/local/MXWYY38.png" alt="{{ __('Shop') }}">
                                 {{ __('Shop') }}
                             </x-ui.buttons.default>
                         </div>
@@ -38,7 +38,7 @@
                                 @click="onCancelPressed()"
                                 x-show="!itemsStore.saveButtonDelay"
                             >
-                                <img src="https://i.imgur.com/9Q7dOd0.png" alt="{{ __('Cancel') }}">
+                                <img src="/assets/images/local/9Q7dOd0.png" alt="{{ __('Cancel') }}">
                                 {{ __('Cancel') }}
                             </x-ui.buttons.default>
 
@@ -47,7 +47,7 @@
                                 @click="itemsStore.saveItems()"
                                 alpine-model="itemsStore.saveButtonDelay"
                             >
-                                <img class="float-left mt-1 mr-2" src="https://i.imgur.com/c5GWgRv.png" alt="{{ __('Save') }}">
+                                <img class="float-left mt-1 mr-2" src="/assets/images/local/c5GWgRv.png" alt="{{ __('Save') }}">
                                 {{ __('Save') }}
                             </x-ui.buttons.loadable>
                         </div>
@@ -65,7 +65,7 @@
                         class="dark:bg-blue-500 bg-blue-500 border-blue-700 hover:bg-blue-400 dark:hover:bg-blue-400 dark:shadow-blue-700/75 shadow-blue-600/75 py-2 text-white"
                         @click="editing = true"
                     >
-                        <img src="https://i.imgur.com/vK1YFIt.png" alt="{{ __('Edit') }}">
+                        <img src="/assets/images/local/vK1YFIt.png" alt="{{ __('Edit') }}">
                         {{ __('Edit') }}
                     </x-ui.buttons.default>
                 </template>

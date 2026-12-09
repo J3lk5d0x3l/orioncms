@@ -61,8 +61,8 @@ class UserProfileController extends Controller
     {
         $data = $request->validate([
             'items.*.id' => 'required|integer',
-            'items.*.x' => 'required|integer',
-            'items.*.y' => 'required|integer',
+            'items.*.x' => 'required|numeric',
+            'items.*.y' => 'required|numeric',
             'items.*.z' => 'required|integer',
             'items.*.is_reversed' => 'nullable|boolean',
             'items.*.theme' => 'nullable|string',

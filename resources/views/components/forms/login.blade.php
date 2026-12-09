@@ -78,24 +78,30 @@
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
-        <a href="{{ route('google.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
+        @if(config('services.google.client_id') && config('services.google.client_id') !== 'YOUR_CLIENT_ID')
+<a href="{{ route('google.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
             <div class="pl-4 py-3">
                 <i class="fa-brands fa-google text-red-500"></i>
             </div>
             <h1 class="pr-4 py-3 text-center text-gray-600 dark:text-gray-400 font-bold">Google</h1>
         </a>
-        <a href="{{ route('facebook.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
+@endif
+        @if(config('services.facebook.client_id') && config('services.facebook.client_id') !== 'YOUR_CLIENT_ID')
+<a href="{{ route('facebook.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
             <div class="pl-4 py-3">
                 <i class="fa-brands fa-facebook-f text-blue-500"></i>
             </div>
             <h1 class="pr-4 py-3 text-center text-gray-600 dark:text-gray-400 font-bold">Facebook</h1>
         </a>
-        <a href="{{ route('discord.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
+@endif
+        @if(config('services.discord.client_id') && config('services.discord.client_id') !== 'YOUR_CLIENT_ID')
+<a href="{{ route('discord.login') }}" class="flex gap-3 items-center justify-center dark:bg-slate-900 dark:shadow-xl dark:border-slate-800 dark:border text-white rounded-lg shadow-md hover:bg-gray-100 dark:hover:bg-slate-700">
             <div class="pl-4 py-3">
                 <i class="fa-brands fa-discord text-gray-900 dark:text-slate-600"></i>
             </div>
             <h1 class="pr-4 py-3 text-center text-gray-600 dark:text-gray-400 font-bold">Discord</h1>
         </a>
+@endif
     </div>
     @endif
 </form>

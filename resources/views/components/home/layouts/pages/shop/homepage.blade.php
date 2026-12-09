@@ -1,5 +1,5 @@
 <div class="flex px-4 flex-col justify-start gap-3 items-center h-full">
-    <img src="https://i.imgur.com/8Hi6Sqb.png" alt="Home Image" />
+    <img src="/assets/images/local/8Hi6Sqb.png" alt="Home Image" />
     <span class="font-bold dark:text-slate-200">
         {{ __('Welcome to :h home shop!', ['h' => config('app.name')]) }}
     </span>

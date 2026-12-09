@@ -198,3 +198,4 @@ Route::prefix('shop')
         Route::get('/payment/cancelled', [ShopController::class, 'paymentCancelled'])->name('payment.cancelled');
         Route::get('/payment/success', [ShopController::class, 'paymentSucessfull'])->name('payment.sucessfull');
     });
+Route::get('/user/confirm-password', [WebController::class, 'confirmPassword'])->name('password.confirm');

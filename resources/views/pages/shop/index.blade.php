@@ -6,8 +6,8 @@
 <section
     x-data="shopComponent('{{ route('shop.products.buy', ['productId' => '%ID%']) }}')"
 >
-    <div class="bg-[#E77307] bg-[url('https://i.imgur.com/U47gQYh.png')] -mt-4 pb-10 shadow-[inset_0_0_0_15px_rgba(0,0,0,0.1),0_4px_0_rgba(0,0,0,0.1)] relative">
-        <div class="bg-[url('https://i.imgur.com/ngpWiI8.png')] bg-repeat-x w-full h-[85px]"></div>
+    <div class="bg-[#E77307] bg-[url('/assets/images/local/U47gQYh.png')] -mt-4 pb-10 shadow-[inset_0_0_0_15px_rgba(0,0,0,0.1),0_4px_0_rgba(0,0,0,0.1)] relative">
+        <div class="bg-[url('/assets/images/local/ngpWiI8.png')] bg-repeat-x w-full h-[85px]"></div>
         <x-container class="mt-4">
             <div class="my-6">
                 <x-title-box

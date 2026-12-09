@@ -37,11 +37,11 @@ trait HasProfileTransactions
             $allItemsInstance->each(function (UserHomeItem $item) use ($itemsCollection) {
                 $itemData = $itemsCollection->where('id', $item->id)->first();
 
-                $item->placed = (bool) $itemData['placed'] ?? $item->placed;
-                $item->x = (int) $itemData['x'] ?? $item->x;
-                $item->y = (int) $itemData['y'] ?? $item->y;
-                $item->z = (int) $itemData['z'] ?? $item->z;
-                $item->is_reversed = (bool) $itemData['is_reversed'] ?? $item->is_reversed;
+                $item->placed = (bool) ($itemData['placed'] ?? $item->placed);
+                $item->x = (int) ($itemData['x'] ?? $item->x);
+                $item->y = (int) ($itemData['y'] ?? $item->y);
+                $item->z = (int) ($itemData['z'] ?? $item->z);
+                $item->is_reversed = (bool) ($itemData['is_reversed'] ?? $item->is_reversed);
                 $item->theme = $itemData['theme'] ?? $item->homeItem->getDefaultTheme();
 
                 $item->extra_data = isset($itemData['extra_data']) && $itemData['extra_data']

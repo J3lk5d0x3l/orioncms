@@ -44,9 +44,9 @@ return [
         'enabled' => !! env('RCON_ENABLED', false),
         'host' => env('RCON_HOST', '127.0.0.1'),
         'port' => env('RCON_PORT', 3001),
-        'domain' => AF_INET,
-        'type' => SOCK_STREAM,
-        'protocol' => SOL_TCP,
+        'domain' => defined('AF_INET') ? AF_INET : 0,
+        'type' => defined('SOCK_STREAM') ? SOCK_STREAM : 1,
+        'protocol' => defined('SOL_TCP') ? SOL_TCP : 6,
     ],
 
     /**
