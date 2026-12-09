@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\Hotel;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use App\Models\Wordfilter;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
@@ -20,18 +21,18 @@ class WordFilterResource extends Resource
 
     protected static ?string $model = Wordfilter::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-eye-slash';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-eye-slash';
 
-    protected static ?string $navigationGroup = 'Hotel';
+    protected static string|\UnitEnum|null $navigationGroup = 'Hotel';
 
     protected static ?string $slug = 'hotel/wordfilters';
 
     public static string $translateIdentifier = 'word-filters';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('key')
                     ->label(__('filament::resources.inputs.key'))
                     ->maxLength(256)
@@ -104,11 +105,11 @@ class WordFilterResource extends Resource
 
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Actions\EditAction::make(),
+                Actions\DeleteAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
             ]);
     }
 

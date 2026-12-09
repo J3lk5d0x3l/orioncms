@@ -1,7 +1,7 @@
 <x-filament::page>
     <div class="flex items-center justify-between gap-2">
         <div class="w-full mr-2">
-            {{ $this->search }}
+            {{ $this->content }}
         </div>
         @if(config('filament-log-manager.allow_delete'))
             <div class="w-auto ml-2">

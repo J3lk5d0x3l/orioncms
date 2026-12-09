@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\Orion\HelpQuestionCategoryResource\RelationManagers;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Filament\Traits\TranslatableResource;
 use App\Filament\Resources\Orion\HelpQuestionResource;
@@ -21,9 +22,9 @@ class QuestionsRelationManager extends RelationManager
 
     protected static ?string $inverseRelationship = 'categories';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form->schema(HelpQuestionResource::getForm(true));
+        return $schema->components(HelpQuestionResource::getForm(true));
     }
 
     public function table(Table $table): Table
@@ -34,13 +35,13 @@ class QuestionsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Tables\Actions\AttachAction::make(),
+                Actions\AttachAction::make(),
             ])
             ->actions([
-                Tables\Actions\DetachAction::make(),
+                Actions\DetachAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DetachBulkAction::make(),
+                Actions\DetachBulkAction::make(),
             ]);
     }
 }

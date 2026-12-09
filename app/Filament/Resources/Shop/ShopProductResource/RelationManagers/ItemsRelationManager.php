@@ -3,8 +3,9 @@
 namespace App\Filament\Resources\Shop\ShopProductResource\RelationManagers;
 
 use Filament\Tables;
-use Filament\Forms\Get;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Enums\ShopProductItemType;
 use Filament\Forms\Components\Select;
@@ -24,10 +25,10 @@ class ItemsRelationManager extends RelationManager
 
     protected static ?string $translateIdentifier = 'product-item';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('name')
                     ->label(__('filament::resources.inputs.name'))
                     ->required()
@@ -103,17 +104,17 @@ class ItemsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make(),
-                Tables\Actions\AssociateAction::make(),
+                Actions\CreateAction::make(),
+                Actions\AssociateAction::make(),
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\DissociateAction::make(),
-                Tables\Actions\DeleteAction::make(),
+                Actions\EditAction::make(),
+                Actions\DissociateAction::make(),
+                Actions\DeleteAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DissociateBulkAction::make(),
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DissociateBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
             ]);
     }
 }

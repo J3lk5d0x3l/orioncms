@@ -18,8 +18,12 @@ class RedirectIfTwoFactorDisabled
     {
         if(!getSetting('force_housekeeping_two_factor', false)) return $next($request);
 
-        /** @var User $user */
+        /** @var User|null $user */
         $user = $request->user();
+
+        if (! $user) {
+            return $next($request);
+        }
 
         if($user->needsEnableTwoFactorAuthentication() || $user->hasIncompleteTwoFactorAuthentication()) {
             return to_route('users.settings.index', '2fa')

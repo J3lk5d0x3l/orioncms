@@ -2,33 +2,31 @@
 
 namespace App\Filament\Pages;
 
-use Filament\Forms\Get;
-use Filament\Forms\Set;
-use Filament\Forms\Form;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
+use Filament\Schemas\Schema;
 use Filament\Pages\Page;
 use Filament\Actions\ActionGroup;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Http;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Forms\Components\TextInput;
 use Filament\Notifications\Notification;
-use App\Filament\Compositions\HasRoleName;
 use Filament\Actions\Action as PageAction;
 use Illuminate\Contracts\Support\Htmlable;
 use App\Filament\Traits\TranslatableResource;
 use App\Services\Parsers\ExternalTextsParser;
-use Filament\Forms\Components\Actions\Action;
-use Filament\Forms\Concerns\InteractsWithForms;
+use Filament\Actions\Action;
 
 class BadgePage extends Page
 {
-    use TranslatableResource, InteractsWithForms;
+    use TranslatableResource;
 
-    protected static ?string $navigationIcon = 'heroicon-o-document-text';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-document-text';
 
-    protected static ?string $navigationGroup = 'Hotel';
+    protected static string|\UnitEnum|null $navigationGroup = 'Hotel';
 
-    protected static string $view = 'filament.pages.badge-page';
+    protected string $view = 'filament.pages.badge-page';
 
     protected static string $translateIdentifier = 'badge-resource';
 
@@ -50,10 +48,10 @@ class BadgePage extends Page
         );
     }
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make(__('filament::resources.tabs.Main'))
                     ->schema([
                         TextInput::make('code')

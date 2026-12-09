@@ -3,13 +3,14 @@
 namespace App\Filament\Resources\Shop;
 
 use Filament\Tables;
-use Filament\Forms\Get;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Illuminate\Support\Str;
 use App\Enums\ShopOrderStatus;
 use Filament\Resources\Resource;
-use Filament\Forms\Components\Grid;
+use Filament\Schemas\Components\Grid;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Toggle;
 use Filament\Forms\Components\Textarea;
@@ -28,17 +29,17 @@ class ShopOrderResource extends Resource
 
     protected static ?string $model = ShopOrder::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-bookmark-square';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bookmark-square';
 
-    protected static ?string $navigationGroup = 'Shop';
+    protected static string|\UnitEnum|null $navigationGroup = 'Shop';
 
     protected static ?string $slug = 'shop/orders';
 
     public static string $translateIdentifier = 'shop-orders';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema(self::getForm());
+        return $schema->components(self::getForm());
     }
 
     public static function getForm(): array
@@ -98,8 +99,8 @@ class ShopOrderResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
-                Tables\Actions\ViewAction::make(),
+                Actions\EditAction::make(),
+                Actions\ViewAction::make(),
             ])
             ->bulkActions([]);
     }

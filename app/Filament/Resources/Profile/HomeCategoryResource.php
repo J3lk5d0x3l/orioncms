@@ -3,12 +3,13 @@
 namespace App\Filament\Resources\Profile;
 
 use Filament\Tables;
+use Filament\Actions;
 use Livewire\Component;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use Filament\Resources\Resource;
 use App\Models\Home\HomeCategory;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
@@ -22,18 +23,18 @@ class HomeCategoryResource extends Resource
 
     protected static ?string $model = HomeCategory::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-bars-2';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-bars-2';
 
-    protected static ?string $navigationGroup = 'Profile Management';
+    protected static string|\UnitEnum|null $navigationGroup = 'Profile Management';
 
     protected static ?string $slug = 'profile-management/categories';
 
     public static string $translateIdentifier = 'home-categories';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->schema([
                         TextInput::make('name')
@@ -74,11 +75,11 @@ class HomeCategoryResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
             ]);
     }
 

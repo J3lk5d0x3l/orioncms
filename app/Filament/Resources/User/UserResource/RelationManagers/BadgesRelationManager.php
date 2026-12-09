@@ -3,16 +3,16 @@
 namespace App\Filament\Resources\User\UserResource\RelationManagers;
 
 use Filament\Forms;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Services\RconService;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Notifications\Notification;
-use Filament\Tables\Actions\CreateAction;
-use Filament\Tables\Actions\DeleteAction;
+use Filament\Actions\CreateAction;
+use Filament\Actions\DeleteAction;
 use App\Filament\Traits\TranslatableResource;
-use Filament\Tables\Actions\DeleteBulkAction;
+use Filament\Actions\DeleteBulkAction;
 use App\Filament\Tables\Columns\HabboBadgeColumn;
 use Filament\Resources\RelationManagers\RelationManager;
 
@@ -26,10 +26,10 @@ class BadgesRelationManager extends RelationManager
 
     protected static ?string $translateIdentifier = 'badges';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('badge_code')
                     ->label(__('filament::resources.inputs.badge_code'))
                     ->required()

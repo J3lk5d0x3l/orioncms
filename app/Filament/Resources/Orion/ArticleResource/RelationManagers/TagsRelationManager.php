@@ -4,7 +4,8 @@ namespace App\Filament\Resources\Orion\ArticleResource\RelationManagers;
 
 use Filament\Forms;
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Filament\Resources\Orion\TagResource;
 use App\Filament\Traits\TranslatableResource;
@@ -20,10 +21,10 @@ class TagsRelationManager extends RelationManager
 
     public static string $translateIdentifier = 'tags';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Forms\Components\TextInput::make('name')
                     ->required()
                     ->maxLength(255),
@@ -39,17 +40,17 @@ class TagsRelationManager extends RelationManager
                 //
             ])
             ->headerActions([
-                Tables\Actions\CreateAction::make()
+                Actions\CreateAction::make()
                     ->form(TagResource::getForm()),
 
-                Tables\Actions\AttachAction::make()->preloadRecordSelect()
+                Actions\AttachAction::make()->preloadRecordSelect()
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\DetachAction::make(),
+                Actions\ViewAction::make(),
+                Actions\DetachAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DetachBulkAction::make(),
+                Actions\DetachBulkAction::make(),
             ]);
     }
 }

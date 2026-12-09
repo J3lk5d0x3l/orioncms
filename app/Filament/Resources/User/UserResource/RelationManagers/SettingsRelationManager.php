@@ -2,12 +2,12 @@
 
 namespace App\Filament\Resources\User\UserResource\RelationManagers;
 
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
-use Filament\Forms\Components\Tabs;
-use Filament\Tables\Actions\Action;
+use Filament\Schemas\Components\Tabs;
+use Filament\Actions\Action;
 use Filament\Forms\Components\Select;
-use Filament\Tables\Actions\EditAction;
+use Filament\Actions\EditAction;
 use Filament\Tables\Columns\IconColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
@@ -22,10 +22,10 @@ class SettingsRelationManager extends RelationManager
 
     protected static string $translateIdentifier = 'settings';
 
-    public function form(Form $form): Form
+    public function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Tabs::make('Settings')
                     ->schema([
                         Tabs\Tab::make(__('filament::resources.tabs.Account Data'))

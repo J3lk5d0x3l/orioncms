@@ -14,10 +14,10 @@ The original OrionCMS development was paused by its author and the upstream repo
 
 If you use OrionCMS or are reading this intending to use it, **listen up: it is still a safe system to use, and you can use it without any problems**. This fork keeps the original features and look, with PHP 8.4 compatibility fixes, localized images (no more third-party hotlinks), session/CSRF fixes and Spanish translation fixes applied on `main`.
 
-The web CMS is fully functional locally today (register/login, home, articles, community, shop, profiles and the Filament housekeeping panel). The emulator + Nitro client entry and a Laravel 12/13 + Filament 4 upgrade are on the roadmap — brought to you by the same community spirit that made Orion great.
+The web CMS is fully functional locally today (register/login, home, articles, community, shop, profiles and the Filament housekeeping panel). The emulator + Nitro client entry is on the roadmap — brought to you by the same community spirit that made Orion great.
 
 **OBS: Important updates (such as vulnerabilities) will continue to be published here.**
-**Fork notice:** This repository is maintained by J3lk5d0x3l as a living fork of the archived upstream. It keeps the original OrionCMS features and look, with PHP 8.4 compatibility fixes, localized images (no more Imgur hotlinks), session/CSRF fixes and an in-progress upgrade to Laravel 12/13 + Filament 4. The web CMS is fully functional locally; emulator/Nitro client support is on the roadmap.
+**Fork notice:** This repository is maintained by J3lk5d0x3l as a living fork of the archived upstream. It keeps the original OrionCMS features and look, with PHP 8.4 compatibility fixes, localized images (no more Imgur hotlinks), session/CSRF fixes, now running on Laravel 13 + Filament 4. The web CMS is fully functional locally; emulator/Nitro client support is on the roadmap.
 
 ## 🌀 Introduction
 
@@ -31,11 +31,11 @@ Touching on the subject of differences, the Orion dashboard will surely surprise
 
 The main technologies that make up the structure of Orion and its systems are:
 
-- [Laravel ^10](https://laravel.com/) (locked at 10.48.29 in this fork; Laravel 12/13 upgrade in progress)
+- [Laravel ^13](https://laravel.com/)
 - [AlpineJS](https://alpinejs.dev/)
 - [TailwindCSS](https://tailwindcss.com/)
-- [Filament](https://filamentphp.com/)
-- PHP 8.4 (tested) and MariaDB 11.4 (tested) for local development
+- [Filament ^4](https://filamentphp.com/)
+- PHP ^8.3 (8.4 tested) and MariaDB 11.4 (tested) for local development
 
 However, there are several other technologies that make the magic happen:
 
@@ -67,6 +67,7 @@ Cold-cloning and booting this fork locally (PHP 8.4, MariaDB 11.4):
 
        yarn install
        yarn build
+       php artisan filament:upgrade
        php artisan filament:optimize
 
 5. Serve:

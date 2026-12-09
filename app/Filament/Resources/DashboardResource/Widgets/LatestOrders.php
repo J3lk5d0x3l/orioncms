@@ -3,6 +3,7 @@
 namespace App\Filament\Resources\DashboardResource\Widgets;
 
 use Filament\Tables;
+use Filament\Actions;
 use Filament\Tables\Table;
 use App\Models\User\UserOrder;
 use Filament\Widgets\TableWidget as BaseWidget;
@@ -19,7 +20,7 @@ class LatestOrders extends BaseWidget
             ->paginated([3, 5, 8])
             ->columns(ShopOrderResource::getTable())
             ->actions([
-                Tables\Actions\ViewAction::make()->form(ShopOrderResource::getForm()),
+                Actions\ViewAction::make()->form(ShopOrderResource::getForm()),
             ]);
     }
 }

@@ -3,13 +3,14 @@
 namespace App\Filament\Resources\Hotel;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Enums\CurrencyType;
 use App\Models\Achievement;
 use Filament\Resources\Resource;
 use App\Enums\AchievementCategory;
-use Filament\Forms\Components\Tabs;
+use Filament\Schemas\Components\Tabs;
 use Filament\Forms\Components\Select;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
@@ -25,18 +26,18 @@ class AchievementResource extends Resource
 
     protected static ?string $model = Achievement::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-academic-cap';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-academic-cap';
 
-    protected static ?string $navigationGroup = 'Hotel';
+    protected static string|\UnitEnum|null $navigationGroup = 'Hotel';
 
     public static string $translateIdentifier = 'achievements';
 
     protected static ?string $slug = 'hotel/achievements';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Tabs::make('Main')
                     ->tabs([
                         Tabs\Tab::make(__('filament::resources.tabs.Home'))
@@ -143,8 +144,8 @@ class AchievementResource extends Resource
                     ->placeholder(__('filament::resources.common.All')),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
             ])
             ->bulkActions([]);
     }

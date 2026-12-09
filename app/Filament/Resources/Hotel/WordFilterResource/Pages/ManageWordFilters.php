@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Hotel\WordFilterResource\Pages;
 
 use App\Filament\Resources\Hotel\WordFilterResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ManageRecords;
 
 class ManageWordFilters extends ManageRecords

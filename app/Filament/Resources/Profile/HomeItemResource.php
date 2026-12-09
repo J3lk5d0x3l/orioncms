@@ -3,15 +3,16 @@
 namespace App\Filament\Resources\Profile;
 
 use Filament\Tables;
+use Filament\Actions;
 use Livewire\Component;
-use Filament\Forms\Form;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Enums\CurrencyType;
 use App\Models\Home\HomeItem;
 use Filament\Resources\Resource;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use Filament\Tables\Columns\ImageColumn;
@@ -25,18 +26,18 @@ class HomeItemResource extends Resource
 
     protected static ?string $model = HomeItem::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-puzzle-piece';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-puzzle-piece';
 
-    protected static ?string $navigationGroup = 'Profile Management';
+    protected static string|\UnitEnum|null $navigationGroup = 'Profile Management';
 
     protected static ?string $slug = 'profile-management/items';
 
     public static string $translateIdentifier = 'home-items';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 Section::make()
                     ->schema(self::getForm())
                     ->columns([
@@ -124,11 +125,11 @@ class HomeItemResource extends Resource
                     ->relationship('homeCategory', 'name'),
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
             ])
             ->bulkActions([
-                // Tables\Actions\DeleteBulkAction::make(),
+                // Actions\DeleteBulkAction::make(),
             ]);
     }
 

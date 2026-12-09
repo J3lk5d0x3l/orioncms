@@ -13,7 +13,7 @@ use App\Http\Controllers\Api\ShopProductController;
 |--------------------------------------------------------------------------
 |
 | Here is where you can register API routes for your application. These
-| routes are loaded by the RouteServiceProvider and all of them will
+| routes are loaded in bootstrap/app.php and all of them will
 | be assigned to the "api" middleware group. Make something great!
 |
 */

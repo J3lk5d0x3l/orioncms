@@ -12,11 +12,15 @@ class LogsManager extends Logs
 {
     public static string $roleName = 'logs_manager';
 
-    protected static string $view = 'filament.pages.logs-manager';
 
     public static function canAccess(): bool
     {
         return auth()->user()->can("view::admin::" . static::$roleName);
+    }
+
+    public function getView(): string
+    {
+        return 'filament.pages.logs-manager';
     }
 
     public static function getNavigationGroup(): ?string

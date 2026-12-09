@@ -3,14 +3,15 @@
 namespace App\Filament\Resources\Orion;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Models\HelpQuestion;
 use Filament\Resources\Resource;
 use App\Forms\Components\CKEditor;
 use Filament\Forms\Components\Select;
 use Filament\Forms\Components\Toggle;
-use Filament\Forms\Components\Section;
+use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use App\Filament\Traits\TranslatableResource;
@@ -23,17 +24,17 @@ class HelpQuestionResource extends Resource
 
     protected static ?string $model = HelpQuestion::class;
 
-    protected static ?string $navigationIcon = 'heroicon-s-question-mark-circle';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-s-question-mark-circle';
 
-    protected static ?string $navigationGroup = 'Help Center';
+    protected static string|\UnitEnum|null $navigationGroup = 'Help Center';
 
     protected static ?string $slug = 'help/help-questions';
 
     public static string $translateIdentifier = 'help-questions';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form->schema(static::getForm());
+        return $schema->components(static::getForm());
     }
 
     public static function getForm(): array
@@ -74,11 +75,11 @@ class HelpQuestionResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\DeleteBulkAction::make(),
+                Actions\DeleteBulkAction::make(),
             ]);
     }
 

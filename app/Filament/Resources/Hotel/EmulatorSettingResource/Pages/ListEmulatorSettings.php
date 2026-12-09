@@ -3,7 +3,7 @@
 namespace App\Filament\Resources\Hotel\EmulatorSettingResource\Pages;
 
 use App\Filament\Resources\Hotel\EmulatorSettingResource;
-use Filament\Pages\Actions;
+use Filament\Actions;
 use Filament\Resources\Pages\ListRecords;
 
 class ListEmulatorSettings extends ListRecords

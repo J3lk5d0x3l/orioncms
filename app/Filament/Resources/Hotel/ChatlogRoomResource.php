@@ -3,7 +3,8 @@
 namespace App\Filament\Resources\Hotel;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Models\ChatlogRoom;
 use Filament\Resources\Resource;
@@ -20,18 +21,18 @@ class ChatlogRoomResource extends Resource
 
     protected static ?string $model = ChatlogRoom::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-chat-bubble-left-right';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-chat-bubble-left-right';
 
-    protected static ?string $navigationGroup = 'Logs';
+    protected static string|\UnitEnum|null $navigationGroup = 'Logs';
 
     public static string $translateIdentifier = 'chatlog-rooms';
 
     protected static ?string $slug = 'hotel/chatlog-room';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
+        return $schema
+            ->components([
                 TextInput::make('room.name')
                     ->label(__('filament::resources.inputs.room'))
                     ->columnSpanFull()
@@ -61,7 +62,7 @@ class ChatlogRoomResource extends Resource
             //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
+                Actions\ViewAction::make(),
             ])
             ->bulkActions([]);
     }

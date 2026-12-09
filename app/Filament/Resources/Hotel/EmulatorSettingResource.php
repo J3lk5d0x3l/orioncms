@@ -3,11 +3,12 @@
 namespace App\Filament\Resources\Hotel;
 
 use Filament\Tables;
-use Filament\Forms\Form;
+use Filament\Actions;
+use Filament\Schemas\Schema;
 use Filament\Tables\Table;
 use App\Models\EmulatorSetting;
 use Filament\Resources\Resource;
-use Filament\Forms\Components\Card;
+use Filament\Schemas\Components\Section;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Forms\Components\TextInput;
 use App\Filament\Traits\TranslatableResource;
@@ -19,19 +20,19 @@ class EmulatorSettingResource extends Resource
 
     protected static ?string $model = EmulatorSetting::class;
 
-    protected static ?string $navigationIcon = 'heroicon-o-adjustments-horizontal';
+    protected static string|\BackedEnum|null $navigationIcon = 'heroicon-o-adjustments-horizontal';
 
-    protected static ?string $navigationGroup = 'Hotel';
+    protected static string|\UnitEnum|null $navigationGroup = 'Hotel';
 
     public static string $translateIdentifier = 'emulator-settings';
 
     protected static ?string $slug = 'hotel/emulator-settings';
 
-    public static function form(Form $form): Form
+    public static function form(Schema $schema): Schema
     {
-        return $form
-            ->schema([
-                Card::make()
+        return $schema
+            ->components([
+                Section::make()
                     ->schema([
                         TextInput::make('key')
                             ->label(__('filament::resources.inputs.key'))
@@ -63,8 +64,8 @@ class EmulatorSettingResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\ViewAction::make(),
-                Tables\Actions\EditAction::make(),
+                Actions\ViewAction::make(),
+                Actions\EditAction::make(),
             ])
             ->bulkActions([]);
     }
