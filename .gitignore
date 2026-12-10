@@ -6,12 +6,15 @@
 /public/storage
 /public/nitro
 /public/nitro-assets
+/public/c_images
 /storage/*.key
 /public/build
 /vendor
 .env
 .env.backup
 .env.production
+*.sql
+*.zip
 .phpunit.result.cache
 Homestead.json
 Homestead.yaml
